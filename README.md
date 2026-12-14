@@ -1,0 +1,51 @@
+# 审美日更
+
+**用一句话找画师、追新作、挑参考图。** 给出作品出处，讲清楚画面里有什么值得学。适用于支持本地技能的 Codex，也可通过已连接电脑的 Dot 使用。
+
+[下载安装包](https://github.com/XwenQing/aesthetic-daily/releases/latest/download/aesthetic-daily.zip) · [使用指南](docs/GUIDE.md) · [评分细则](skills/aesthetic-daily/references/scoring.md) · [升级规范](docs/SPEC.md) · [版本记录](https://github.com/XwenQing/aesthetic-daily/releases)
+
+> 想找一张小人与巨兽在森林里对视的画。人物要小，彼此的目光要能接上。光从树冠漏下来，最好是横构图。
+
+把这种描述交给「审美日更」，它会按人物比例、视线、光线和空间关系扩展检索词，再逐张比较能看到的作品。只看到缩略图时保留线索，能核实完整原图时才打分。
+
+## 下载与安装
+
+1. [下载 aesthetic-daily.zip](https://github.com/XwenQing/aesthetic-daily/releases/latest/download/aesthetic-daily.zip)，完整解压。校验文件见 [SHA256SUMS.txt](https://github.com/XwenQing/aesthetic-daily/releases/latest/download/SHA256SUMS.txt)。
+2. macOS 双击 `install-macos.command`，Windows 双击 `install-windows.cmd`。脚本离线复制技能到当前用户的 `.agents/skills/aesthetic-daily`。有同名技能时停止，不覆盖，也不注册定时。请按系统提示检查来源。也可直接手动复制下方列出的目录。
+3. 在 Codex 输入 `$aesthetic-daily`。若未识别，重启 Codex。Dot 用户需在 ChatGPT 桌面应用中另行允许 Dot 访问这台电脑，并保持电脑在线、应用打开。参见 [本机技能说明](https://learn.chatgpt.com/docs/build-skills) 和 [Dot 连接电脑](https://help.openai.com/zh-hans-cn/articles/20001530-getting-started-with-your-dot)。
+
+**也可让 Codex 从 GitHub 安装**，以下方式和双击安装任选一种即可。
+
+```text
+请用 $skill-installer 安装 https://github.com/XwenQing/aesthetic-daily/tree/main/skills/aesthetic-daily
+```
+
+手动安装时，将 [skills/aesthetic-daily](skills/aesthetic-daily) 整个文件夹复制到用户主目录的 `.agents/skills/`，确认 `aesthetic-daily/SKILL.md` 存在。升级前将旧文件夹备份到技能搜索目录外，再安装新版本。回退时恢复备份。卸载只需移出对应技能文件夹。保留个人偏好、运行记录与图库。
+
+## 第一次使用
+
+```text
+请用 $aesthetic-daily 试收最多 5 张幻想场景插画。想看小人与巨大生物的尺度对比、林间逆光和横构图。每张附作品页和一个具体构图理由。只预览，不入库。
+```
+
+| 想做什么 | 可以这样说 |
+| --- | --- |
+| 追新作 | 只查 Jonny Sun 和清井fen 最近一周的原帖，日期不明的单列，不下载。 |
+| 找相似画师 | 参考 Demon·張 暗部里的一点亮光，推荐 3 位画师，各给一张代表作和出处。 |
+| 研究构图 | 找山梨醇作品里那种小人与巨兽的距离感，排除只有相似配色的普通风景。 |
+| 控制规模 | 这次只查 ArtStation，最多看 12 张原图，选满 5 张就停。 |
+| 整理图库 | 明确要求正式收图与导入后，按主板块归档，逐项回查。只想核对时说「只读核对指定场次」。 |
+
+## 它能做什么
+
+- **按画面找图。** 支持从 X、微博、小红书、Pixiv、ArtStation 等公开或已授权入口查找。提供 [22 位画师和 10 个官方检索示例](skills/aesthetic-daily/references/artists.md)，按需选用，也能完全按你的题目搜索。
+- **逐张解释。** 主体、环境、光线、情绪、构图与视角、画风各 0–5 分。总分至少 18，至少三项达 3，且光线、构图、画风里至少两项达 3。看见具体细节再给理由。
+- **按需归档。** 默认预览，不需要安装 Eagle。可选的正式场次清单、观察名单和 [Eagle 核对流程](skills/aesthetic-daily/references/eagle.md) 需本机文件权限。只读检查脚本可用 Python 3.9 及以上运行。
+
+## 使用边界
+
+这是给 AI 助手执行的技能。搜索、访问原图和保存文件取决于助手工具、平台权限和当前环境。平台受限时会报告缺口。安装脚本只复制文件，包内的 Python 工具只读检查。实际评审、导入和回查需要具备相应能力的助手。定时由用户另外配置。
+
+首次试收默认最多展示 5 张，优先审看至多 12 张完整图。数量限制只控制任务规模，无法保证固定用量或节省倍数。使用前请了解 [模型与用量](https://help.openai.com/zh-hans-cn/articles/20001625-understanding-chatgpt-and-codex-usage-limits)。
+
+欢迎下载、安装和使用。仓库不打包画师原图、个人收藏、登录信息或现成图库 ID。第三方作品的使用范围由权利人决定，请保留出处和署名。提交问题时请先移除私人路径、访问凭据和素材。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "审美日更"
+  short_description: "按画面找画师、追踪新作、逐张评审插画，按需核对 Eagle 入库"
+  default_prompt: "请用 $aesthetic-daily 试收 5 张有林间逆光和尺度对比的场景插画，给出作品页和具体理由，只预览。"

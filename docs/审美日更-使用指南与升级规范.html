@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>审美日更 · 使用指南与升级规范</title>
+<style>
+:root{color-scheme:light;--dark:#173a32;--accent:#08694e;--mute:#52645e;--line:#d7dfd5;--paper:#fffefa}
+*{box-sizing:border-box}html{scroll-padding-top:86px}body{margin:0;background:#f2f4ed;color:#1a322c;font:16px/1.82 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}header{position:sticky;top:0;z-index:3;background:#f2f4edf7;border-bottom:1px solid var(--line)}.top,main{max-width:1120px;margin:auto;padding:0 32px}.top,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:16px}.top{height:68px}.brand{font-weight:660;gap:10px}.mark{width:26px;height:26px;display:inline-block;border-radius:6px;background:linear-gradient(145deg,#145541 0 42%,#cfe79f 42% 57%,#145541 57%)}button{font:inherit;font-size:14px;font-weight:570;cursor:pointer;border:0;background:none;color:var(--accent);padding:6px 14px;border-radius:7px}nav{gap:5px;font-weight:580}nav button[aria-pressed=true],.copy:hover{color:white;background:var(--dark)}button:focus-visible,a:focus-visible{outline:3px solid #ca7e2c}a{color:var(--accent);text-underline-offset:4px}a:hover{text-decoration:underline}h1,h2,h3{line-height:1.42;letter-spacing:-.025em}h1{font-size:clamp(29px,4vw,43px);margin:8px 0}.lead{padding:36px 0 26px}#kicker,aside div{font:600 12px ui-monospace,monospace;letter-spacing:.05em;color:var(--accent)}#sub{color:var(--mute);font-size:15px}.view{display:grid;align-items:start;grid-template-columns:218px minmax(0,1fr);gap:30px}.view[hidden]{display:none}aside{position:sticky;top:95px;display:grid;gap:5px}aside div{margin-bottom:7px}aside a{padding:5px 0;font-size:14px;text-decoration:none;color:#37554b}article{background:var(--paper);padding:28px 34px 36px;border:1px solid var(--line);border-radius:17px;min-width:0}p{margin:10px 0}article>p:first-child{margin-top:0}article a,code{overflow-wrap:anywhere}strong{font-weight:660}blockquote{font-size:14px;color:#515e50;border-left:3px solid #8caa82;padding:1px 13px;margin:16px 0;background:#f2f5ea}h2{font-size:23px;margin:0 0 14px}h3{font-size:17px;margin:21px 0 10px}section{border-top:1px solid var(--line);margin-top:26px;padding-top:25px}ol,ul{padding-left:1.42em}li+li{margin-top:10px}li::marker{color:var(--accent);font-weight:600}.cmd{background:#eaf3e9;border:1px solid #d3e5d5;border-radius:12px;padding:17px 19px 13px;display:flex;flex-direction:column;align-items:flex-start;margin:12px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0;line-height:1.72;white-space:pre-wrap}code{font-size:.92em;background:#eef1e9;border-radius:3px;padding:1px 3px}pre code{font:inherit;background:none;padding:0}.copy{background:#fffefa;border:1px solid #bbd5c6;margin-top:12px;padding:4px 13px;font-size:13px}.tablewrap{overflow:auto;margin:14px 0}table{font-size:14px;width:100%;border-collapse:collapse}th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{background:#e7efe6;color:var(--dark)}td:first-child{font-weight:575;min-width:115px}footer{color:var(--mute);padding:18px 0 48px;font-size:13px;text-align:right}@media(max-width:860px){.view{grid-template-columns:minmax(0,1fr);gap:15px}aside{position:static;display:flex;gap:3px 14px;flex-wrap:wrap}aside div{display:none}aside a{font-size:13px;padding:1px 0}.lead{padding:20px 0 16px}}@media(max-width:580px){body{font-size:15px}.top,main{padding:0 15px}.top{height:59px;gap:2px}.brand{font-size:14px;gap:5px}.mark{width:19px;height:19px}nav{gap:3px}nav button{font-size:13px;padding:6px 8px}article{padding:18px 16px}h2{font-size:20px}.cmd{padding:13px}table{font-size:13px}td:first-child{min-width:75px}th,td{padding:9px 6px}section{padding-top:18px;margin-top:19px}}@media print{header,aside,footer,.copy{display:none}.view,.view[hidden]{display:block}#spec:before{content:"审美日更 · 升级与验收规范 v1.0";font-size:22px;font-weight:600}#spec{break-before:page}#use:before{content:"审美日更 · 使用指南";font-size:22px;font-weight:600}.lead{display:none}article{border:none;padding:0}tr,.cmd{break-inside:avoid}.tablewrap{overflow:visible}}
+</style></head>
+<body><header><div class="top"><div class="brand"><span class="mark"></span>审美日更</div><nav><button type="button" data-tab="use" aria-pressed="true">使用指南</button><button type="button" data-tab="spec" aria-pressed="false">升级规范</button></nav></div></header>
+<main><div class="lead"><div id="kicker">aesthetic-daily　 /　 公开版</div><h1 id="title">先试收 5 张，再决定要不要入库</h1><div id="sub">复制指令到 Dot 或 Codex。此页面只展示文档，不会执行搜索或修改图库。</div></div>
+<div class="view" id="use" ><aside><div>本页目录</div><a href="#use-1">第一次用，先试收 5 张</a><a href="#use-2">安装与连接</a><a href="#use-3">六种常用说法</a><a href="#use-4">看懂结果</a><a href="#use-5">数量、定时和用量</a><a href="#use-6">更新或卸载</a></aside><article><p>用一句话追踪画师新作、按画面寻找相似作者，或把选中的作品整理到 Eagle。每张入选图都应说明值得研究的细节，尽量附上能回到作者原帖或项目页的链接。</p>
+<blockquote>
+<p>v0.1.0 · 公开预览版。技能提供搜索和看图规则，另附本机清单与 Eagle 目录的只读校验工具。请使用有搜索与看图权限的助手。文档不会自动启动采集。</p>
+</blockquote>
+<section id="use-1"><h2>第一次用，先试收 5 张</h2>
+<p>把下面这段发给能使用本机技能的 Dot 或 Codex。技能调用名是 <code>aesthetic-daily</code>。</p>
+<div class="cmd"><pre><code class="language-text">请用 $aesthetic-daily 试收最多 5 张插画。想看山梨醇作品里那种小人与巨大生物对视的距离感，优先林间逆光、横构图。可以找其他画师。给我作品页、画面细节和入选理由。只看见缩略图的单列，不打分。不写 Eagle，不改名单，不开定时。
+</code></pre><button type="button" class="copy">复制这段话</button></div>
+<p>看结果时，先确认它说清了三件事。原图看了几张，哪些只是线索，哪些平台没能访问。试收可以临时取图，会消耗模型用量，不计入正式收图和画师观察。</p>
+</section><section id="use-2"><h2>安装与连接</h2>
+<ol>
+<li><strong>检查技能。</strong> 在本机 Codex 输入 <code>$aesthetic-daily</code> 查看是否能选到。完整解压发布包，macOS 双击 install-macos.command，Windows 双击 install-windows.cmd。已有同名版本时先备份到技能目录之外。手动安装可信副本时，将完整的 <code>aesthetic-daily</code> 文件夹放在用户主目录的 <code>.agents/skills/</code> 下，确认 <code>SKILL.md</code> 在该文件夹的第一层。识别不到时重启 Codex。见 <a href="https://learn.chatgpt.com/docs/build-skills">OpenAI 技能说明</a>。</li>
+<li><strong>给 Dot 连接电脑。</strong> 在要使用的电脑上打开 ChatGPT 桌面应用，在 Dot 的电脑设置里允许访问，保持电脑在线且应用打开。Codex 识别到技能后，仍须确认 Dot 能调用本机任务。见 <a href="https://help.openai.com/zh-hans-cn/articles/20001530-getting-started-with-your-dot">Dot 本机访问说明</a>。</li>
+<li><strong>先检查环境。</strong> 搜画师或预览可以不打开 Eagle。正式入库需要打开 Eagle、载入目标库并核对目录。默认按「审美日更」顶层目录及 00–07 八个直接子目录识别。切换库、重名或缺目录时先停在待导。没有目录且只想预览时可跳过本步。</li>
+<li><strong>按需登录平台。</strong> 可从 X、微博、小红书、Pixiv、ArtStation 找线索。具体可访问范围取决于本次环境。遇到登录或验证要求时，由本人在对应网站处理，无需在对话里发送密码或 Cookie。</li>
+</ol>
+<div class="cmd"><pre><code class="language-text">请在已连接的电脑上检查 $aesthetic-daily 能否读取本机技能和评分规则。只告诉我当前能做哪些操作、还缺什么。不要联网搜图，不建目录，不改库，不启用计划。
+</code></pre><button type="button" class="copy">复制这段话</button></div>
+</section><section id="use-3"><h2>六种常用说法</h2>
+<h3>1. 查新作，控制用量</h3>
+<div class="cmd"><pre><code class="language-text">用 $aesthetic-daily 只看 Jonny Sun 和清井fen 最近 7 天的新作。每人最多给 2 条原帖。只看链接与发布日期，不下载原图，不打分，不扩展其他画师。无法确认日期的单列。
+</code></pre><button type="button" class="copy">复制这段话</button></div>
+<h3>2. 按画面找相似作者</h3>
+<div class="cmd"><pre><code class="language-text">用 $aesthetic-daily 找 3 位擅长在暗部留一小块亮光的画师，参考 Demon·張。每人给一个真实作品页，说明亮点怎样引导视线。只给候选，不改核心名单。
+</code></pre><button type="button" class="copy">复制这段话</button></div>
+<h3>3. 试收一个专题</h3>
+<div class="cmd"><pre><code class="language-text">用 $aesthetic-daily 在 ArtStation 试收 5 张幻想建筑。只看从低处仰视、能通过人物看出尺度的图。最多审 12 张完整图，够 5 张就停。给出六项分数和主板块，别导入。
+</code></pre><button type="button" class="copy">复制这段话</button></div>
+<h3>4. 正式收图并入库</h3>
+<p>下面这条会请求写入当前 Eagle 素材库。只在确认目标库后使用。</p>
+<div class="cmd"><pre><code class="language-text">用 $aesthetic-daily 正式收图，专题名为「林间巨兽」。本场最多 10 张，沿用原六维标准。先确认当前库和审美日更目录匹配，再按主板块导入 Eagle 并逐张回查。不能确认目标时保留待导清单，不建新目录。告诉我场次名。
+</code></pre><button type="button" class="copy">复制这段话</button></div>
+<h3>5. 核对一场或补导遗漏</h3>
+<p>把「场次名」换成上次报告里的实际名称。第一条只查，第二条会对已有清单中明确待导的项发起写入。</p>
+<div class="cmd"><pre><code class="language-text">用 $aesthetic-daily 只核对「场次名」。列出已核对、待导、已提交待核各多少张。不要重搜、重评或写入。
+</code></pre><button type="button" class="copy">复制这段话</button></div>
+<div class="cmd"><pre><code class="language-text">用 $aesthetic-daily 补导「场次名」。只处理原清单里确认还没提交的作品。已经发出但没核实的先回查，别重复提交。完成后给我逐项核对结果。
+</code></pre><button type="button" class="copy">复制这段话</button></div>
+<h3>6. 调整一次搜索的口味</h3>
+<div class="cmd"><pre><code class="language-text">这一场更看重小人与巨兽之间的距离和视线关系。只配色相似、没有尺度对比的图先排除。只对本次有效，保留原评分线和核心名单。
+</code></pre><button type="button" class="copy">复制这段话</button></div>
+<p>长期调整时，明确写出要修改的规则或要加入核心的作者。说「我喜欢这张」时，可以顺带说最喜欢哪个细节，便于下次检索。</p>
+</section><section id="use-4"><h2>看懂结果</h2>
+<p>以下为虚构的格式示例，数值只用于演示。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模式</td>
+<td>手动试收，最多 5 张</td>
+</tr>
+<tr>
+<td>进度</td>
+<td>候选 12，完整看图 8，过线 5，去重后选中 4</td>
+</tr>
+<tr>
+<td>未选</td>
+<td>4 张仅有预览，3 张构图或光线不符，1 张是重复裁切</td>
+</tr>
+<tr>
+<td>入库</td>
+<td>未执行，试收不会补导旧图</td>
+</tr>
+<tr>
+<td>画面理由</td>
+<td>人物只占桥面一小段，巨兽的视线落在灯上，能同时读出距离和情绪</td>
+</tr>
+<tr>
+<td>六项分</td>
+<td>主体 4、环境 4、光线 4、情绪 4、构图 5、画风 3，合计 24/30</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>实际运行时给作品页、已核署名和日期，缺失项标为未核</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>线索</strong>表示只看到链接或预览。<strong>过线</strong>表示已看完整图并满足评分规则。<strong>待导</strong>表示清单已准备好。<strong>待核</strong>表示可能已提交，需要回查。<strong>已入库</strong>只统计逐项回查成功的记录。</p>
+</section><section id="use-5"><h2>数量、定时和用量</h2>
+<ul>
+<li>正式场默认全平台合计约 50 张，可少收。首次建议手动试收 5 张。数量限制约束任务规模，实际额度还受模型、图片和工具使用影响。见 <a href="https://help.openai.com/zh-hans-cn/articles/20001625-understanding-chatgpt-and-codex-usage-limits">用量说明</a>。</li>
+<li>安装技能不会启用定时。可选时间示例为北京时间 09:00、21:00。启用前先核对有没有别处在相同时间收图，保留一个触发来源。</li>
+<li>正式记录默认在本机 <code>~/Downloads/aesthetic-daily/runs/场次名/</code>。找不到场次时先定位原清单，不要用新搜的一批图替代。</li>
+<li>如果只想省用量，可以缩小时间、画师、平台和完整看图数量。只搜链接时不给画面分。平台无法访问时保留缺口。</li>
+<li>公开版的升级、回退和验收要求见 <a href="#spec">技能规范</a>。安装、更新和卸载请看 <a href="https://github.com/XwenQing/aesthetic-daily">项目首页</a>。</li>
+</ul>
+</section><section id="use-6"><h2>更新或卸载</h2>
+<p>保留用户主目录中的 Downloads/aesthetic-daily 数据。把现有技能文件夹移到技能搜索路径外再安装新版本。需要回退时恢复备份。卸载只移出技能文件夹，另行创建的计划须在对应工具中管理。</p>
+</section></article></div><div class="view" id="spec" hidden><aside><div>本页目录</div><a href="#spec-1">01　使用方式与权限</a><a href="#spec-2">02　分阶段升级的四项要求</a><a href="#spec-3">03　检索、来源和去重</a><a href="#spec-4">04　审美与评分</a><a href="#spec-5">05　数据、入库与恢复</a><a href="#spec-6">06　额度与质量验收</a><a href="#spec-7">07　版本与发布验收目标</a></aside><article><p>本规范用于维护 <code>aesthetic-daily</code>。v1.0 是规范版本，技能发布版本另记。「沿用」指已有的核心规则，「新增」指升级要求。本规范包含尚未验证的目标。具体可用范围以 <a href="#use">使用指南</a> 和对应版本记录为准。</p>
+<p><strong>目标</strong>　让用户以更少的用量持续找到愿意保留、值得研究的独立作品。质量、数量、成本、速度分别计量。优先级依次为保护已有数据、保证来源与审美、降低用量、缩短等待。</p>
+<section id="spec-1"><h2>01　使用方式与权限</h2>
+<p><strong>沿用</strong>　用户可直接用自然语言说明范围。只想看名单时不启动采集。只有明确要求入库、补导或已有相应授权的计划触发时，才向 Eagle 写入。安装、更新和普通预览均不得启动计划。</p>
+<p><strong>新增</strong>　未说明是否入库时默认试收，首次最多展示 5 张。请求可指定模式、画师或画面、平台、时间、数量、排除项、是否入库。缺少非必要字段时用默认值。用户明确限制的平台、数量和排除项不得暗中扩大。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>默认产物</th>
+<th>写入范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看画师或查新</td>
+<td>作品页、署名、日期、检索依据</td>
+<td>不写正式记录，无原图不评分</td>
+</tr>
+<tr>
+<td>试收</td>
+<td>预览清单、逐图理由、已核分数</td>
+<td>只用临时文件，不计正式观察，不处理旧队列</td>
+</tr>
+<tr>
+<td>正式收图</td>
+<td>独立场次、已选清单、来源、回查结果</td>
+<td>只处理本场授权范围。无库时保留待导</td>
+</tr>
+<tr>
+<td>核对</td>
+<td>指定场次的差异清单</td>
+<td>只读，无补写</td>
+</tr>
+<tr>
+<td>补导</td>
+<td>原场次更新结果</td>
+<td>只提交明确待导的项，不重搜、不重评</td>
+</tr>
+<tr>
+<td>调整偏好</td>
+<td>修改前后差异与生效范围</td>
+<td>单次要求只作用于本场。永久修改需用户明确指定</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>默认值</strong>　提供 22 位画师和 10 个官方条目作为可选示例。正式场全平台合计约 50 张，可少收。首次不启用定时、不绑定个人图库。用户没有提供名单时从本次描述开始。</p>
+</section><section id="spec-2"><h2>02　分阶段升级的四项要求</h2>
+<ol>
+<li><strong>按需读取。</strong> 入口只负责区分模式、共同规则与索引。查新只读目标账号和最近进度，评图才加载量规和对应风格示例，核对只读指定场次。运行必须依靠短摘要和必要证据，不默认重读历史正文。摘要初始目标为 500 个中文字符以内，完整规则另存，必要时读取。</li>
+<li><strong>只查增量。</strong> 给每个「平台＋账号或检索词」保存上次成功位置、最近作品 ID、时间和未处理项。首次按指定时间范围查，后续少量重叠回看。只有确认覆盖并记好剩余候选，才推进进度。访问失败、空白页或预算中断不得误记为已检查完毕。</li>
+<li><strong>先排重复，再用模型。</strong> 由本机程序处理文件校验、损坏检查、重复比对、算分、记录和统计。模型负责发现新方向、判断画面及解释难例。没有可靠脚本或平台入口时如实标记手动步骤。不得默认启动另一个收费模型。</li>
+<li><strong>给用户可控的停止条件。</strong> 首次试收默认最多审 12 张完整图，达到 5 张独立合格作品即停。正式场保留个人目标，初始候选上限 120 张，用户可调整。遇到硬限制即停止扩展，无合适作品可以交零张。停止时保存可恢复的进度。</li>
+</ol>
+<p>每次升级只改变一组可度量的行为。第一轮先实现读写隔离和用量记录，第二轮再测增量检索与缓存，最后评估是否需要更换评审模型。不得同时更改评分标准和节省策略，以免无法判断差异来源。</p>
+</section><section id="spec-3"><h2>03　检索、来源和去重</h2>
+<ul>
+<li><strong>沿用</strong>　先查已确认的作者和官方入口，再从画面、作品署名与合作关系发现新作者。作者、发帖账号和工作室分开。作品原帖或项目页优先，署名、日期不明就标未核。只有证实发布日才称为新发布，其余称为首次发现或旧作回看。</li>
+<li><strong>沿用</strong>　没有固定平台配额。轮换长期无变化的入口，给 03、05、06 等不足板块单独补搜。只有明确要求时才按板块拆配额。平台访问失败与审美不符分别记。临时网络错误最多再试一次，遇到登录、验证、禁止访问或付费要求即停该入口。</li>
+<li><strong>新增</strong>　以「平台＋作品 ID＋组图序号」识别作品位置，再以文件内容校验值识别完全相同的文件。相同网址可以有不同图。缩放、裁切、跨站重发需比较完整度。相似度高只提示复核，不能直接删除。机位、天气或叙事有独立研究价值的可分别保留。</li>
+<li><strong>新增</strong>　复用评审须同时匹配文件校验值、量规版本、偏好版本和评审模型版本，并有看过原图的证据。遇到新题目仍须重核题意。只变了署名时只核来源。复用分数不计入本场新看原图数。</li>
+<li><strong>沿用</strong>　同日同源同文件只收一次。往日同网址不构成拒绝理由，旧库不清理。跨日同图不重复计新作、作者成绩或独立产出。补导不得重复提交。</li>
+</ul>
+</section><section id="spec-4"><h2>04　审美与评分</h2>
+<p><strong>沿用，未经明确要求不得修改。</strong> 每张作品独立评审。先判断画面是否符合本场需求，再看完整图，按以下顺序记录 6 个 0–5 的整数。仅链接、缩略图或原图无法核实时单列线索，六项分留空。不得根据画师名、点赞量、IP 或热度加分。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>评审时必须能回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主体</td>
+<td>人物、生物、物件或建筑的形体和设计是否值得细看？</td>
+</tr>
+<tr>
+<td>环境</td>
+<td>前后关系、尺度、空间和空气感是否成立？</td>
+</tr>
+<tr>
+<td>光线</td>
+<td>光从哪里来，照亮了什么，怎样组织明暗？</td>
+</tr>
+<tr>
+<td>情绪</td>
+<td>画面具体传达了什么，靠哪些可见细节？</td>
+</tr>
+<tr>
+<td>构图与视角</td>
+<td>视线怎样移动，主次、机位和透视是否清楚？</td>
+</tr>
+<tr>
+<td>画风</td>
+<td>造型、笔触、材质与完成度是否符合当前审美方向？</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>通过线</strong>　总分至少 18，至少三项达到 3 分，且光线、构图与视角、画风中至少两项达到 3 分。三条必须同时满足。明显损坏、低清到无法研究、界面截图、规则长图、未完成稿、广告和冗余裁切等仍排除。生成痕迹存疑的作品待复核，不给作者下结论。</p>
+<p><strong>优先级</strong>　过线后，总分至少 22 且画风至少 4，或示例中的米哈游、库洛游戏、鹰角网络的官方主视觉、立绘及版本宣传图且三个关键维度均达到 3，优先选择。用户可另设官方名单。每张须有具体可观察的理由。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>六项示例</th>
+<th>总分</th>
+<th>在原图合规、题意相符时的判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2、2、5、2、5、2</td>
+<td>18</td>
+<td>拒绝，只有两项达到 3</td>
+</tr>
+<tr>
+<td>5、5、2、5、2、4</td>
+<td>23</td>
+<td>拒绝，关键维度只有画风达到 3</td>
+</tr>
+<tr>
+<td>3、3、3、3、3、3</td>
+<td>18</td>
+<td>过线</td>
+</tr>
+<tr>
+<td>4、4、4、3、3、4</td>
+<td>22</td>
+<td>优先</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>归类</strong>　只写入一个主板块。00 待分类只收过线但主类待定的作品。01 场景环境、02 角色与二次元、03 道具与载具、04 光影与色彩、05 3D 材质与模型、06 动效与分镜、07 平面与运营。其他用途用标签表达。</p>
+<p><strong>口味维护</strong>　至少 3 件独立过线作品、横跨至少 2 个北京时间采集日、平均分至少 20，才进入观察名单。试收、重复和补导均不计。只有本人明确同意才能进入核心。单次主题、热门风格和自动统计不得永久改变核心审美。</p>
+</section><section id="spec-5"><h2>05　数据、入库与恢复</h2>
+<p><strong>沿用</strong>　正式场次使用北京时间日期和早晚标记，专题另命名。一个场次同时只有一个写入者。重试沿用原场次。将候选、选中和入库记录分开，核对及补导必须使用指定场次清单。无原清单时停止补导。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>清单状态</th>
+<th>含义与下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pending</code></td>
+<td>明确未提交。核实目标和权限后可以提交。</td>
+</tr>
+<tr>
+<td><code>submitted</code></td>
+<td>已发出或可能发出。只回查，超时不能直接改回待导。</td>
+</tr>
+<tr>
+<td><code>verified</code></td>
+<td>已匹配到唯一 Eagle 条目 ID，核对目标板块、名称、来源与文件特征。重试时跳过。</td>
+</tr>
+</tbody>
+</table></div>
+<p>仅当能证明请求未发出，或明确被拒且核实无新增时，才可把待核项恢复为待导。提交前先持久化待核状态。回查无证据时最多再查两次，其后保留待核。Eagle 离线保留待导，禁止误报成功。</p>
+<p><strong>新增</strong>　首次按当前库和目录层级发现目标，再保存个人映射。切换库后重新核实。空库、重名、翻页不完整时先保留待导，未获得授权不得建目录。运行数据与技能目录分离。更新或卸载不得删除个人图、名单、评审历史与队列。</p>
+<p><strong>报告格式</strong>　开头给场次、时间、手动或计划触发、模式和完成情况。列出候选、新看原图、复用评审、过线、去重选中、已核对入库、待导、待核。正式场分平台和 00–07 板块列数量，再列漏搜原因和推荐作品。试收明确写「未执行入库」。不把任务完成、下载成功、通过评分和入库核对互相替代。</p>
+</section><section id="spec-6"><h2>06　额度与质量验收</h2>
+<p><strong>评测目标</strong>　保持作品质量和数量，分别测每份额度的独立产出和单位时间的独立产出。下列质量线用于后续验收，任何节省比例均须以实际对照为准。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>如何验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单位用量</td>
+<td>本场实际用量 ÷ 用户认可的独立作品数。无认可作品时不算该比值，仍记录用量。</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>记录首次可用结果耗时、整场耗时、每小时认可的独立作品数。后台任务也计总时间。</td>
+</tr>
+<tr>
+<td>规则一致</td>
+<td>6 项各 0–5 分共 46,656 种输入，数值判定须 100% 一致。另测缺图、非整数、低清和重复。</td>
+</tr>
+<tr>
+<td>审美保持</td>
+<td>封存测试集上原优先好图找回率至少 95%，六维平均绝对分差不超过 0.5。人工盲选前十保留率及同条件独立好图数不低于旧流程。</td>
+</tr>
+<tr>
+<td>漏选检查</td>
+<td>各板块抽查至少 10% 被预筛跳过的非重复图。小样本单列，不能凭总体平均分掩盖某一类退步。</td>
+</tr>
+<tr>
+<td>数据安全</td>
+<td>试收和核对零写库、重复提交零新增、未看原图零评分、未核对零报成功。任一失败即阻止相应功能发布。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>测试方法</strong>　历史记录仅用作校准参考。在同一 Dot 环境、同模型、同任务和相同产出目标下比较优化前后。固定候选检验评分，另外用同一批来源和时间窗口检验检索。健康场、空场、权限受限和集中上新分开测。区分首次运行与缓存命中。记录模型、规则版本、看图数、工具往返、重试、用量和耗时。无法看到精确用量时标未测，不直接换算 不同平台 的计费单位。</p>
+<p><strong>抽样方法</strong>　选取有完整六维记录、文件校验值相符的独立样本，按作者和同图变体分组，约七成校准，三成封存盲测。补充真实的拒绝和边界样本，加入未见作者。盲测隐藏作者名、旧分和方案来源。历史评分只作参照。测试资料保留在本机。</p>
+<p><strong>停止条件</strong>　若能可靠测量或估计预算，在使用 70% 时停止扩展新方向，90% 时收尾，预计下一批超限就保留待审。不能计量时按用户给出的原图数、来源数及重试上限执行，明确只控制规模。程序把工作转给其他接口产生的费用、本机资源和新增耗时单列。</p>
+</section><section id="spec-7"><h2>07　版本与发布验收目标</h2>
+<p><strong>公开包必须独立运行。</strong> 安装后先检查能否识别技能，再引导完成一次无写入试收。没有 Eagle 时支持给作品链接和预览。使用本机技能的权限、平台登录、正式入库与定时分别说明。维护者的使用指南、规范和测试素材不参与每场模型读取。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>交付物</th>
+<th>放行条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一步，轻量试收</td>
+<td>默认预览、按需读取、分场记录、用量计量</td>
+<td>无 Eagle 也能预览。未获写入权限时不触碰正式图库与旧队列。</td>
+</tr>
+<tr>
+<td>第二步，增量与评审</td>
+<td>查新位置、版本化缓存、分批看图、失败续跑</td>
+<td>同帖多图不丢，临界图可复核。盲测通过，报告真实用量与速度。</td>
+</tr>
+<tr>
+<td>第三步，独立安装</td>
+<td>GitHub 版本包、校验值、安装与卸载说明、许可和更新记录</td>
+<td>每个声称支持的系统均测全新安装、同名旧版升级、回退、卸载。无私人文件与默认定时。</td>
+</tr>
+<tr>
+<td>第四步，正式日更</td>
+<td>个人图库绑定、只写一次、计划触发、逐项回查</td>
+<td>用测试库验证断线恢复和重复触发。至少一次真实到点运行，手动触发单列。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>打包清单</strong>　只纳入技能入口、必要脚本、通用规则、空白模板和明确可公开的示例。排除个人运行记录、目录与设备 ID、原图、缩略图、私人评分、账号会话、带签名链接和本机绝对路径。升级保留用户配置，旧版本结构无法迁移时停止并提示，禁止覆盖。</p>
+<p><strong>每次变更都须记录</strong>　改了什么、影响哪些旧数据、验收使用了什么样本、实际结果、还没验证什么、如何回退。没有独立安装实测就不宣传一键使用，没有用量对照就不宣传节省倍数。</p>
+<p><a href="#use">查看使用指南</a></p>
+</section></article></div>
+<footer>2026.12.14　 ·　 规范 v1.0　 ·　 公开版使用指南</footer></main>
+<script>
+const byId=id=>document.getElementById(id)
+function sync(){const key=location.hash.slice(1)||'use',spec=key==='spec'||key.startsWith('spec-');byId('use').hidden=spec;byId('spec').hidden=!spec;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.tab==='spec')===spec)));byId('kicker').textContent=spec?'aesthetic-daily　 /　 规范 v1.0':'aesthetic-daily　 /　 公开版';byId('title').textContent=spec?'升级与验收规范':'先试收 5 张，再决定要不要入库';byId('sub').textContent=spec?'文档版本 v1.0。当前发布范围见使用指南，研发目标有待实测。':'复制指令到 Dot 或 Codex。此页面只展示文档，不会执行搜索或修改图库。';if(key==='spec'||key==='use')window.scrollTo(0,0);else byId(key)?.scrollIntoView()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.tab;sync()});window.addEventListener('hashchange',sync);sync();
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const node=b.previousElementSibling,txt=node.textContent.trim();try{await navigator.clipboard.writeText(txt);b.textContent='已复制'}catch(e){const sel=getSelection(),r=document.createRange();r.selectNodeContents(node);sel.removeAllRanges();sel.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e){}b.textContent=ok?'已复制':'已选中，请手动复制';if(ok)sel.removeAllRanges()}setTimeout(()=>{b.textContent='复制这段话'},2600)})
+</script></body></html>
