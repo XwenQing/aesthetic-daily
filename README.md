@@ -4,6 +4,18 @@
 
 [下载安装包](https://github.com/XwenQing/aesthetic-daily/releases/latest/download/aesthetic-daily.zip) · [使用指南](docs/GUIDE.md) · [评分细则](skills/aesthetic-daily/references/scoring.md) · [升级规范](docs/SPEC.md) · [版本记录](https://github.com/XwenQing/aesthetic-daily/releases)
 
+## [咫尺之间 · A Breath Apart](https://xwenqing.github.io/aesthetic-daily/)
+
+[![雪山寺院里，女子向石狮颔下的一滴水伸出手。点击进入《咫尺之间》。](docs/exhibition/images/01-drop.png)](https://xwenqing.github.io/aesthetic-daily/?lang=zh)
+
+一滴水，一只纸船，一尾红鱼，一场雪。四次相遇，都停在彼此将要触碰的那一刻。
+
+**[进入展厅 ↗](https://xwenqing.github.io/aesthetic-daily/)**　[中文](https://xwenqing.github.io/aesthetic-daily/?lang=zh) · [English](https://xwenqing.github.io/aesthetic-daily/?lang=en) · [日本語](https://xwenqing.github.io/aesthetic-daily/?lang=ja) · [한국어](https://xwenqing.github.io/aesthetic-daily/?lang=ko) · [Français](https://xwenqing.github.io/aesthetic-daily/?lang=fr) · [Español](https://xwenqing.github.io/aesthetic-daily/?lang=es) · [Deutsch](https://xwenqing.github.io/aesthetic-daily/?lang=de)
+
+点画面可放大，按左右键或在手机上滑动可换画。也可以直接在 GitHub 翻阅[七语图录](docs/exhibition/README.md)。展览使用单独提供的四幅作品，题名为本展所拟。
+
+## 用审美日更找参考
+
 > 想找一张小人与巨兽在森林里对视的画。人物要小，彼此的目光要能接上。光从树冠漏下来，最好是横构图。
 
 把这种描述交给「审美日更」，它会按人物比例、视线、光线和空间关系扩展检索词，再逐张比较能看到的作品。只看到缩略图时保留线索，能核实完整原图时才打分。
@@ -48,4 +60,4 @@
 
 首次试收默认最多展示 5 张，优先审看至多 12 张完整图。数量限制只控制任务规模，无法保证固定用量或节省倍数。使用前请了解 [模型与用量](https://help.openai.com/zh-hans-cn/articles/20001625-understanding-chatgpt-and-codex-usage-limits)。
 
-欢迎下载、安装和使用。仓库不打包画师原图、个人收藏、登录信息或现成图库 ID。第三方作品的使用范围由权利人决定，请保留出处和署名。提交问题时请先移除私人路径、访问凭据和素材。
+欢迎下载、安装和使用。技能安装包不包含展览图片、个人收藏、登录信息或现成图库 ID。第三方作品的使用范围由权利人决定，请保留出处和署名。提交问题时请先移除私人路径、访问凭据和素材。

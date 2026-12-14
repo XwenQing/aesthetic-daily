@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e0f0f">
+  <title>咫尺之间 · A Breath Apart — 审美日更</title>
+  <meta name="description" content="一滴水，一只纸船，一尾红鱼，一场雪。四次相遇，都停在彼此将要触碰的那一刻。">
+  <meta property="og:title" content="咫尺之间 · A Breath Apart — 审美日更">
+  <meta property="og:description" content="四幅画，七种语言。Four encounters, a breath apart.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://xwenqing.github.io/aesthetic-daily/exhibition/images/01-drop.png">
+  <meta property="og:image:width" content="3376">
+  <meta property="og:image:height" content="1440">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="exhibition/gallery.css">
+  <script defer src="exhibition/catalog.js"></script>
+  <script defer src="exhibition/gallery.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="dismiss" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <div class="page">
+    <header>
+      <div class="brand"><span lang="zh-Hans">审美日更</span><span lang="en">Aesthetic Daily</span></div>
+      <div class="tools">
+        <label class="language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.7" ry="10"/><path d="M2 12h20M4 6.2Q12 10 20 6.2M4 17.8q8-3.8 16 0"/></svg>
+          <span id="language-name" aria-hidden="true">简体中文</span>
+          <svg class="chevron" viewBox="0 0 18 12" aria-hidden="true"><path d="m2 2 7 7 7-7"/></svg>
+          <select id="language" aria-label="选择语言"></select>
+        </label>
+        <a id="github" href="https://github.com/XwenQing/aesthetic-daily" aria-label="GitHub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 .3A12 12 0 0 0 8.2 23.7c.6.1.82-.26.82-.58v-2.23c-3.34.73-4.04-1.4-4.04-1.4-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.39 1.24-3.23-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.6 11.6 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.88.12 3.18.77.84 1.24 1.92 1.24 3.23 0 4.62-2.81 5.63-5.49 5.93.43.37.81 1.11.81 2.24v3.26c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/></svg>
+        </a>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <h1><span id="title">咫尺之间</span><em lang="en" id="subtitle">A Breath Apart</em></h1>
+        <p id="introduction">一滴水，一只纸船，一尾红鱼，一场雪。四次相遇，都停在彼此将要触碰的那一刻。</p>
+      </div>
+      <noscript><a href="https://github.com/XwenQing/aesthetic-daily/tree/main/docs/exhibition">七语图录 · Exhibition catalogue ↗</a></noscript>
+      <figure>
+        <div class="stage">
+          <button id="open" aria-label="放大欣赏">
+            <img id="art" width="3376" height="1440" fetchpriority="high" alt="">
+            <svg aria-hidden="true"><use href="#expand"/></svg>
+          </button>
+          <button id="retry" hidden></button>
+        </div>
+        <figcaption>
+          <div class="label" aria-live="polite" aria-atomic="true">
+            <div class="identity">
+              <div class="count"><span id="number">01</span> <small>/ 04</small></div>
+              <h2 id="work-title"></h2>
+            </div>
+            <p id="caption"></p>
+          </div>
+          <nav id="thumbs" aria-label="作品目录"></nav>
+          <div class="turn">
+            <button data-step="-1"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button data-step="1"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </figcaption>
+      </figure>
+    </main>
+  </div>
+  <dialog aria-labelledby="viewer-title" id="viewer">
+    <div id="pan" tabindex="0"><img id="detail" alt="" draggable="false"></div>
+    <div class="bar">
+      <span id="viewer-title" aria-live="polite"></span>
+      <div class="turn">
+        <button data-step="-1"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-step="1"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <button id="zoom"></button>
+      <a id="original" target="_blank" rel="noopener"></a>
+      <button id="close" autofocus><svg aria-hidden="true"><use href="#dismiss"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
