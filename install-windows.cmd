@@ -3,7 +3,7 @@ setlocal EnableExtensions DisableDelayedExpansion
 if not defined USERPROFILE goto failure
 set "SRC=%~dp0skills\aesthetic-daily"
 set "DST=%USERPROFILE%\.agents\skills\aesthetic-daily"
-set "FILES=SKILL.md agents\openai.yaml references\artists.md references\eagle.md references\scoring.md references\search.md references\workflow.md scripts\check.py"
+set "FILES=SKILL.md agents\openai.yaml references\artists.md references\eagle.md references\scoring.md references\search.md references\workflow.md scripts\check.py scripts\weekly.py scripts\weekly_view.py references\weekly-review.md references\weekly-view.html"
 if exist "%DST%" goto exists
 if exist "%USERPROFILE%\.codex\skills\aesthetic-daily" goto exists
 for %%F in (%FILES%) do if not exist "%SRC%\%%F" goto failure

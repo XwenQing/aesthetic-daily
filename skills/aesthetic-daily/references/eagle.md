@@ -22,7 +22,7 @@
 ## 写一次，逐项核对
 
 1. 用 [item/list](https://api.eagle.cool/item/list) 按目标目录读取已有条目 ID。核对分页是否按页码或记录偏移，检查 ID 重叠、漏页和总量。不能确认时停止自动写入。检查是否已有同一文件的入库证据。
-2. 只处理 `pending`。发出前先持久保存 `submitted` 和目标信息。按板块小批调用本机 [item/addFromPaths](https://api.eagle.cool/item/add-from-paths)，最外层用 `folderId`。每项写实际 `path`、`name`、作品页 `website`、署名 `annotation` 和 `tags`。标签记录已核作者、平台、采集日及达到 3 分的维度。禁止把带签名的临时图片网址写入日报。
+2. 只处理 `pending`。发出前先持久保存 `submitted` 和目标信息。按板块小批调用本机 [item/addFromPaths](https://api.eagle.cool/item/add-from-paths)，最外层用 `folderId`。每项写实际 `path`、`name`、作品页 `website`、署名 `annotation` 和 `tags`。为便于[每周复盘](weekly-review.md)，标签分别写 `作者：已核署名`、`平台：平台名`、`采集日期：YYYY-MM-DD` 及达到 3 分的维度。替换示例值，无作者则省略该标签，补导保留原采集日。禁止把带签名的临时图片网址写入日报。
 3. 重新读取目标目录，按新增条目 ID、文件特征、名称、来源、所属目录和标签逐项比对。同帖组图再比文件大小或内容。每个新 ID 只匹配一次。只在回查有唯一证据时写入 `verified` 与 `eagle_id`。成功响应或总数变化都不能替代回查。
 4. 有延迟时最多再查两次。断线、超时、回查暂空都保留 `submitted`，不重发。只有确定请求未发出或明确拒绝且无新增，才可回到 `pending`。已核项永远跳过。补导使用原场次，不重搜或另建场次。只核对时仅报告结果，不修改清单或图库。
 

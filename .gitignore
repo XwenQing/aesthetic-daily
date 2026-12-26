@@ -27,3 +27,7 @@ cache/
 artifacts/
 dist/
 manifest.json
+weekly/
+observations.md
+profile.md
+progress.json

@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>审美日更 · 每周复盘</title>
+<style>
+*{box-sizing:border-box}body{--accent:#b6d9bf;margin:0 auto;padding:34px 4vw 70px;max-width:1650px;background:#15181a;color:#f2f0ea;font:15px/1.65 system-ui,"PingFang SC",sans-serif}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,46px);font-weight:580;letter-spacing:.01em}h2{font-size:21px;font-weight:540}small,.minor{font-size:13px;color:#a9b2b6}header,.line,nav,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid #44504d}#period,b,em{color:var(--accent);font-style:normal}#period{letter-spacing:2px;font-size:14px}#summary{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0 20px}#summary b{display:block;font:400 36px/1.35 Georgia,serif;font-variant-numeric:tabular-nums}.call{font-size:16px;margin:8px 0 16px;max-width:1000px}nav{justify-content:flex-start;gap:8px;position:sticky;top:0;z-index:1;background:#15181afa;padding:13px 0;margin:10px 0;border-bottom:1px solid #3a4144}
+button,input,select,a{font:inherit;color:inherit}button,select,input{border:1px solid #465052;padding:6px 12px;border-radius:6px;background:#1b2023}button,select{cursor:pointer}input{width:185px;max-width:100%}button:hover,a:hover{color:#d3f2d8;border-color:var(--accent)}button.on{background:var(--accent);color:#121e19}a{color:var(--accent);text-underline-offset:3px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px;margin-top:15px}.work{min-width:0;overflow-wrap:anywhere}.work img{display:block;width:100%;height:clamp(205px,18vw,322px);object-fit:contain;background:#0e1011;cursor:zoom-in}.work h2{font-size:17px;line-height:1.4;margin:9px 0 5px}.work p{color:#d9dcd9;margin:5px 0}.work .line{align-items:baseline}.work .line small{color:var(--accent)}.work a{font-size:13px}.work .meta{font-size:12px;color:#acb5b7}.work button{padding:4px 8px;font-size:13px}
+#tab{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;font-weight:400;border-bottom:1px solid #36403c;padding:8px 14px 8px 0;white-space:nowrap}th{color:var(--accent)}td:first-child{min-width:145px;max-width:400px;white-space:normal}td button{color:#ebeee9;text-align:left;padding:2px 6px}details{padding:10px 0;border-bottom:1px solid #39413f}summary{cursor:pointer}details p{margin:7px 0;color:#c1c9c8}footer{margin-top:30px}dialog{padding:0;background:#0c0e10;color:inherit;border:none;width:100vw;height:100dvh;max-height:none;max-width:none}dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}dialog .line{padding:12px 3vw}dialog img{width:100%;height:100%;object-fit:contain}dialog p{padding:0 3vw 12px}body:has(dialog[open]){overflow:hidden}#txt{max-height:30vh;overflow:auto}
+@media(max-width:960px){#grid{grid-template-columns:1fr 1fr}}@media(max-width:680px){body{padding:18px 4vw 40px;font-size:14px}#summary{grid-template-columns:1fr 1fr;gap:6px}#summary b{font-size:28px}#grid{grid-template-columns:1fr}nav{position:static}button,input,select{padding:6px 9px}#search{flex:1}#dialogName{font-size:15px}.work img{height:245px}}
+</style>
+<header><div><p id="period"></p><h1>审美日更 · 每周复盘</h1></div><small>个人图库　/　北京时间</small></header>
+<section id="summary"></section><p id="lead" class="call"></p>
+<details><summary>下一周怎么找</summary><div id="ideas"></div></details>
+<details><summary>采集、去重与评分说明</summary><div id="facts"></div></details>
+<nav id="tabs"></nav><div class="line"><h2 id="count"></h2><small>点击图片看原图。六项依次为主体、环境、光线、情绪、构图、画风。</small></div>
+<div id="grid"></div><div id="tab"></div>
+<footer><small>所有图片取自本机 Eagle，原帖可能需要登录。署名按采集记录展示，无法确认的作者留待核对。</small><button onclick="scrollTo(0,0)">返回顶部 ↑</button></footer>
+<dialog id="viewer"><div class="line"><strong id="dialogName"></strong><div><button id="prev">←</button> <button id="next">→</button> <button id="close">关闭 ×</button></div></div><img id="pic" alt=""><div id="txt"></div></dialog>
+<script>
+const D=/*REPORT_DATA*/, $=id=>document.getElementById(id),s=D.summary,N=D.notes;
+function el(parent,tag,text,cls){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+function link(p,t,h){let a=el(p,'a',t);a.href=h;a.target='_blank';a.rel='noreferrer'}
+$('period').textContent=s.days[0]+'  —  '+s.days.at(-1)
+for(const [n,l] of [[s.raw,'Eagle 采集条目'],[s.works,'本周去重画面'],[s.picked,'与二筛重合'],[s.matched,'历次二筛样本']]){let e=el($('summary'),'div');el(e,'b',n);el(e,'small',l)}
+$('lead').textContent=N.lead||'登记本周可核实的采集记录。二筛只表示主动留下，没有被选中的图片不作负面判断。'
+for(let idea of N.ideas||['请按复盘流程补充本周发现。'])el($('ideas'),'p',idea)
+if(s.comparison)el($('ideas'),'p','较 '+s.comparison+' 首次匹配到 '+s.new_selections.length+' 组二筛记录，其中 '+s.new_older_selections.length+' 组为往期采集。')
+function explain(t){el($('facts'),'p',t)}
+explain('日采集条目　'+s.days.map(d=>d.slice(5)+'  '+(s.daily[d]||0)).join('　'))
+explain('平台条目　'+Object.entries(s.platforms).map(([k,v])=>(k||'未知')+' '+v).join('　'))
+explain('按采集日及补导原场次统计。本周首次见到 '+s.first_seen+' 张，过往已有 '+(s.works-s.first_seen)+' 张。全库有 '+s.undated.length+' 条未确定日期，未分摊到本周。缺场次不等同于当天无新作。')
+explain('二筛目录有 '+s.drive_files+' 个文件，按文件内容得到 '+s.drive_hashes+' 份。合并确认过的同画后匹配 '+s.matched+' 组，未匹配 '+Object.keys(s.unmatched).length+' 组。重复选择只记一次。')
+explain('原始评分　'+Object.entries(s.original_scores).map(([k,v])=>k+' '+v).join('　')+'。复评须另看原图，原分不被覆盖。未二筛的图片也可入观察，名单不自动转入核心。')
+explain('本周未录作者 '+D.week.filter(x=>!x.author).length+' 张，缺来源链接 '+D.week.filter(x=>!x.url).length+' 张。署名按文字初步分组，可能含工作室及别名。')
+if(s.pending.length)explain('场次清单仍有 '+s.pending.length+' 项待导或待核，未凭清单补计入库。')
+for(let fact of N.more||[])explain(fact)
+if(s.errors.length){$('facts').parentElement.open=true;explain('资料不全　'+s.errors.join(' / '))}
+let buttons=[],mode=0,list=[],pos=0,restrict=null
+const labels=['本周二筛','全部采集','画师复盘','历史二筛','对照复评','观察候选','新署名作品']
+function choose(i,ids){mode=i;restrict=ids;inp.value='';board.value='';paint()}
+labels.forEach((t,i)=>{let b=el($('tabs'),'button',t);buttons.push(b);b.onclick=()=>choose(i)})
+const inp=el($('tabs'),'input');inp.id='search';inp.placeholder='查画师、作品、关键词';inp.oninput=paint
+const board=el($('tabs'),'select');board.ariaLabel='分区';['全部分区','00 待分类','01 场景','02 角色','03 道具','04 光影','05 3D','06 动效','07 平面'].forEach((t,i)=>board.add(new Option(t,i?t.slice(0,2):'')));board.onchange=paint
+function title(r){return r.author|| (r.posted_by?'发帖 · '+r.posted_by:'作者待核')}
+function score(r){return (r.review?'复评 '+r.review.six.reduce((a,b)=>a+b,0)+' / 30':'未复评')}
+function detail(p,r){
+ if(r.group)el(p,'small','累计复评 '+r.group.evidence.length+' 张 · '+r.group.dates.length+' 天 · 均分 '+r.group.mean+' · 二筛 '+r.group.hits+' 张')
+ let m=el(p,'div',undefined,'line');el(m,'h2',title(r));el(m,'small',score(r))
+ el(p,'div',r.name+'　·　'+r.date.slice(5)+'　·　'+r.board+'　'+r.platform+(r.first!==r.date?'　旧图复看':'')+(r.picked?'　✓ 二筛':''),'meta')
+ if(r.review)el(p,'p',r.review.reason)
+ el(p,'div',(r.review?(r.review.focus||'复评')+'　'+r.review.six.join(' / ')+'　｜　':'')+r.score.kind+' '+(r.score.total??'—'),'minor')
+ let a=el(p,'div',undefined,'line');link(a,'本机原图 ↗',r.src);if(r.url)link(a,'来源 ↗',r.url)
+}
+function show(i){
+ pos=(i+list.length)%list.length;const r=list[pos];$('pic').src=r.src;$('pic').alt=r.name;$('dialogName').textContent=(pos+1)+' / '+list.length+'　'+title(r).slice(0,37)
+ $('txt').replaceChildren();detail($('txt'),r);$('txt').scrollTop=0;if(!$('viewer').open)$('viewer').showModal()
+}
+$('close').onclick=()=>$('viewer').close();$('prev').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1)
+document.onkeydown=e=>{if($('viewer').open){if(e.key==='ArrowLeft')show(pos-1);if(e.key==='ArrowRight')show(pos+1)}}
+function paint(){
+ buttons.forEach((b,i)=>b.classList.toggle('on',i===mode));$('grid').replaceChildren();$('tab').replaceChildren();board.hidden=mode===2
+ const q=inp.value.trim().toLowerCase()
+ if(mode===2){
+ let ars=D.artists.filter(a=>(a.name+a.kind).toLowerCase().includes(q));$('count').textContent='待复盘署名 · '+ars.length+' 组'
+ el($('tab'),'p','已排除本地名单中明确列出的署名。点名字看本周首次入库画面。日更均分采用可读原分，复评均分仅含已看原图且过线的作品。身份及作品独立性仍需核对。','minor')
+ const t=el($('tab'),'table'),tr=el(t,'tr');for(let x of ['署名','状态','作品 / 采集日','二筛','日更均分（有分 / 全部）','复评过线 / 已评','过线均分'])el(tr,'th',x)
+ for(let a of ars){
+ let tr=el(t,'tr');el(el(tr,'td'),'button',a.name).onclick=()=>choose(1,a.ids)
+ for(let x of [a.kind,a.items+' / '+a.days,a.picks,(a.original_mean??'—')+' ('+a.scored+'/'+a.items+')',a.passed+' / '+a.reviewed,a.passed_mean??'—'])el(tr,'td',x)
+ }return}
+
+ let evidence=[];for(const group of D.checks){for(const w of group.evidence){let item=D.evidence.find(x=>x.id===w.id);if(item)evidence.push({...item,group:group})}}
+ const fresh=new Set(D.artists.filter(a=>a.kind==='首次见此署名').flatMap(a=>a.ids))
+ let items=[D.week.filter(x=>x.picked),D.week,[],D.samples,D.week.filter(x=>x.review&&!x.picked),evidence,D.week.filter(x=>fresh.has(x.id))][mode]
+ list=items.filter(r=>(!restrict||restrict.includes(r.id))&&(!board.value||board.value===r.board)&&[r.name,r.author,r.by,r.platform,r.review?.reason,r.review?.focus,r.id].join(' ').toLowerCase().includes(q))
+ const order=N.pin||[];if(mode===6)list.sort((a,b)=>(b.review?.six.reduce((v,n)=>v+n,0)??-1)-(a.review?.six.reduce((v,n)=>v+n,0)??-1))
+ else if(mode!==5)list.sort((a,b)=>(order.includes(a.id)?order.indexOf(a.id):999)-(order.includes(b.id)?order.indexOf(b.id):999))
+ $('count').textContent=labels[mode]+' · '+list.length+' 张'
+ if(mode===6)el($('count'),'small','　'+new Set(list.map(x=>x.author)).size+' 个首次出现的署名 · 已复评 '+list.filter(x=>x.review).length+' 张 · 按单图复评分排序')
+ if(mode===5)el($('tab'),'p','达到数量和分数条件的署名，展示各自独立作品。须另核出处与身份，未自动加入核心。')
+ if(restrict)el($('count'),'button','返回署名表').onclick=()=>choose(2)
+ list.forEach((r,i)=>{let e=el($('grid'),'article',undefined,'work'),img=el(e,'img');img.loading='lazy';img.alt=r.name;img.src=r.thumb;img.onerror=()=>{img.onerror=null;img.src=r.src};img.tabIndex=0;img.onclick=()=>show(i);img.onkeydown=ev=>{if(ev.key==='Enter')show(i)};detail(e,r)})
+}
+choose(s.picked?0:1)
+</script></html>

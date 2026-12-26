@@ -7,7 +7,7 @@ source_dir="$base/skills/aesthetic-daily"
 parent="$HOME/.agents/skills"
 target="$parent/aesthetic-daily"
 cd "$source_dir"
-files='SKILL.md agents/openai.yaml references/artists.md references/eagle.md references/scoring.md references/search.md references/workflow.md scripts/check.py'
+files='SKILL.md agents/openai.yaml references/artists.md references/eagle.md references/scoring.md references/search.md references/workflow.md scripts/check.py scripts/weekly.py scripts/weekly_view.py references/weekly-review.md references/weekly-view.html'
 for file in $files; do
     if [ ! -f "$file" ] || [ -L "$file" ]; then
         printf '安装文件缺失或不是普通文件，请重新解压。\n' >&2

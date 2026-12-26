@@ -2,7 +2,7 @@
 
 **用一句话找画师、追新作、挑参考图。** 给出作品出处，讲清楚画面里有什么值得学。适用于支持本地技能的 Codex，也可通过已连接电脑的 Dot 使用。
 
-[下载安装包](https://github.com/XwenQing/aesthetic-daily/releases/latest/download/aesthetic-daily.zip) · [使用指南](docs/GUIDE.md) · [评分细则](skills/aesthetic-daily/references/scoring.md) · [升级规范](docs/SPEC.md) · [版本记录](https://github.com/XwenQing/aesthetic-daily/releases)
+[下载安装包](https://github.com/XwenQing/aesthetic-daily/releases/latest/download/aesthetic-daily.zip) · [使用指南](docs/GUIDE.md) · [每周复盘](skills/aesthetic-daily/references/weekly-review.md) · [评分细则](skills/aesthetic-daily/references/scoring.md) · [升级规范](docs/SPEC.md) · [版本记录](https://github.com/XwenQing/aesthetic-daily/releases)
 
 ## [咫尺之间 · A Breath Apart](https://xwenqing.github.io/aesthetic-daily/)
 
@@ -19,6 +19,16 @@
 > 想找一张小人与巨兽在森林里对视的画。人物要小，彼此的目光要能接上。光从树冠漏下来，最好是横构图。
 
 把这种描述交给「审美日更」，它会按人物比例、视线、光线和空间关系扩展检索词，再逐张比较能看到的作品。只看到缩略图时保留线索，能核实完整原图时才打分。
+
+## 本版新增 · 每周复盘
+
+把你从 Eagle 再挑出来的图放进一个文件夹。复盘会把它们和最近七天的采集记录逐张对照，区分新作、旧图与后来补选的图。你可以在本机图册里对比日更原分与复评分，点开画师名字查看代表作。下一轮日更会参考本次总结的检索建议。没有选中的作品不会被扣分。
+
+```text
+用 $aesthetic-daily 复盘北京时间前 7 个完整自然日。Eagle 根目录为「审美日更」，我的二筛文件夹是「替换为本机路径」。按采集日去重，列出这周收集的图和我后来留下的图。逐张复评新画师作品，给代表作、来源、理由和观察建议。更新本机周图册和下周检索建议，报告缺口。未选中不扣分，不改原图、图库、核心名单或定时。
+```
+
+需要本机 Eagle 和 Python 3.9 以上。手动运行或自行设置周计划，周一运行可回看完整上周。详见[复盘步骤和命令](skills/aesthetic-daily/references/weekly-review.md)。
 
 ## 下载与安装
 
@@ -50,13 +60,13 @@
 
 ## 它能做什么
 
-- **按画面找图。** 支持从 X、微博、小红书、Pixiv、ArtStation 等公开或已授权入口查找。提供 [22 位画师和 10 个官方检索示例](skills/aesthetic-daily/references/artists.md)，按需选用，也能完全按你的题目搜索。
+- **按画面找图。** 支持从 X、微博、小红书、Pixiv、ArtStation 等公开或已授权入口查找。提供 [25 位画师和 10 个官方检索示例](skills/aesthetic-daily/references/artists.md)，按需选用，也能完全按你的题目搜索。
 - **逐张解释。** 主体、环境、光线、情绪、构图与视角、画风各 0–5 分。总分至少 18，至少三项达 3，且光线、构图、画风里至少两项达 3。看见具体细节再给理由。
 - **按需归档。** 默认预览，不需要安装 Eagle。可选的正式场次清单、观察名单和 [Eagle 核对流程](skills/aesthetic-daily/references/eagle.md) 需本机文件权限。只读检查脚本可用 Python 3.9 及以上运行。
 
 ## 使用边界
 
-这是给 AI 助手执行的技能。搜索、访问原图和保存文件取决于助手工具、平台权限和当前环境。平台受限时会报告缺口。安装脚本只复制文件，包内的 Python 工具只读检查。实际评审、导入和回查需要具备相应能力的助手。定时由用户另外配置。
+这是给 AI 助手执行的技能。搜索、访问原图和保存文件取决于助手工具、平台权限和当前环境。平台受限时会报告缺口。安装脚本只复制文件，检查工具只读，周复盘工具只在本机工作目录写入统计、缓存和图册。实际评审、导入和回查需要具备相应能力的助手。定时由用户另外配置。
 
 首次试收默认最多展示 5 张，优先审看至多 12 张完整图。数量限制只控制任务规模，无法保证固定用量或节省倍数。使用前请了解 [模型与用量](https://help.openai.com/zh-hans-cn/articles/20001625-understanding-chatgpt-and-codex-usage-limits)。
 

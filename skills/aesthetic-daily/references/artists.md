@@ -30,6 +30,9 @@
 | 清井fen | [X](https://x.com/fen_fen_fen_fen) · [Pixiv](https://www.pixiv.net/users/12844399) |
 | Demon·張 | [X](https://x.com/Demonzhang66) |
 | 山梨醇 | 按署名与作品题名核实 |
+| ZhuoY | 按署名与作品名《蚀禅》核实 |
+| YIJING | [ArtStation](https://mlum.artstation.com/) |
+| Andis Reinbergs | [ArtStation](https://andisreinbergs.artstation.com/) |
 
 ## 游戏及官方入口
 

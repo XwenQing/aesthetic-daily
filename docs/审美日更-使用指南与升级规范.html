@@ -8,9 +8,9 @@
 </style></head>
 <body><header><div class="top"><div class="brand"><span class="mark"></span>审美日更</div><nav><button type="button" data-tab="use" aria-pressed="true">使用指南</button><button type="button" data-tab="spec" aria-pressed="false">升级规范</button></nav></div></header>
 <main><div class="lead"><div id="kicker">aesthetic-daily　 /　 公开版</div><h1 id="title">先试收 5 张，再决定要不要入库</h1><div id="sub">复制指令到 Dot 或 Codex。此页面只展示文档，不会执行搜索或修改图库。</div></div>
-<div class="view" id="use" ><aside><div>本页目录</div><a href="#use-1">第一次用，先试收 5 张</a><a href="#use-2">安装与连接</a><a href="#use-3">六种常用说法</a><a href="#use-4">看懂结果</a><a href="#use-5">数量、定时和用量</a><a href="#use-6">更新或卸载</a></aside><article><p>用一句话追踪画师新作、按画面寻找相似作者，或把选中的作品整理到 Eagle。每张入选图都应说明值得研究的细节，尽量附上能回到作者原帖或项目页的链接。</p>
+<div class="view" id="use" ><aside><div>本页目录</div><a href="#use-1">第一次用，先试收 5 张</a><a href="#use-2">安装与连接</a><a href="#use-3">七种常用说法</a><a href="#use-4">看懂结果</a><a href="#use-5">数量、定时和用量</a><a href="#use-6">更新或卸载</a></aside><article><p>用一句话追踪画师新作、按画面寻找相似作者，或把选中的作品整理到 Eagle。每张入选图都应说明值得研究的细节，尽量附上能回到作者原帖或项目页的链接。</p>
 <blockquote>
-<p>v0.1.0 · 公开预览版。技能提供搜索和看图规则，另附本机清单与 Eagle 目录的只读校验工具。请使用有搜索与看图权限的助手。文档不会自动启动采集。</p>
+<p>v0.2.0 · 公开预览版。支持每周对照手选作品复盘。脚本只读图库与二筛目录，报告留在本机。请使用有搜索与看图权限的助手。文档不会自动启动采集。</p>
 </blockquote>
 <section id="use-1"><h2>第一次用，先试收 5 张</h2>
 <p>把下面这段发给能使用本机技能的 Dot 或 Codex。技能调用名是 <code>aesthetic-daily</code>。</p>
@@ -26,7 +26,7 @@
 </ol>
 <div class="cmd"><pre><code class="language-text">请在已连接的电脑上检查 $aesthetic-daily 能否读取本机技能和评分规则。只告诉我当前能做哪些操作、还缺什么。不要联网搜图，不建目录，不改库，不启用计划。
 </code></pre><button type="button" class="copy">复制这段话</button></div>
-</section><section id="use-3"><h2>六种常用说法</h2>
+</section><section id="use-3"><h2>七种常用说法</h2>
 <h3>1. 查新作，控制用量</h3>
 <div class="cmd"><pre><code class="language-text">用 $aesthetic-daily 只看 Jonny Sun 和清井fen 最近 7 天的新作。每人最多给 2 条原帖。只看链接与发布日期，不下载原图，不打分，不扩展其他画师。无法确认日期的单列。
 </code></pre><button type="button" class="copy">复制这段话</button></div>
@@ -50,6 +50,11 @@
 <div class="cmd"><pre><code class="language-text">这一场更看重小人与巨兽之间的距离和视线关系。只配色相似、没有尺度对比的图先排除。只对本次有效，保留原评分线和核心名单。
 </code></pre><button type="button" class="copy">复制这段话</button></div>
 <p>长期调整时，明确写出要修改的规则或要加入核心的作者。说「我喜欢这张」时，可以顺带说最喜欢哪个细节，便于下次检索。</p>
+<h3>7. 每周复盘，调整下周找图方向</h3>
+<p>把用户亲自选出的图片放在单独文件夹。可以使用已同步的网盘目录。先替换下面的路径和 Eagle 根目录名。手动可直接运行，也可以把这段话放进有本机访问权限的周计划。周一运行会覆盖上周一至周日。</p>
+<div class="cmd"><pre><code class="language-text">用 $aesthetic-daily 复盘北京时间前 7 个完整自然日。Eagle 根目录为「审美日更」，我的二筛文件夹是「替换为本机路径」。按采集日去重，列出这周收集的图和我后来留下的图。逐张复评新画师作品，给代表作、来源、理由和观察建议。更新本机周图册和下周检索建议，报告缺口。未选中不扣分，不改原图、图库、核心名单或定时。
+</code></pre><button type="button" class="copy">复制这段话</button></div>
+<p>需要已打开目标库的 Eagle、可读的本机二筛目录及 Python 3.9 以上。图册默认保存在 ~/Downloads/aesthetic-daily/weekly/起日_止日/周复盘.html。脚本整理数据和生成图册，AI 助手负责看原图、复评和更新下周建议。安装不会创建定时。</p>
 </section><section id="use-4"><h2>看懂结果</h2>
 <p>以下为虚构的格式示例，数值只用于演示。</p>
 <div class="tablewrap"><table>
@@ -147,7 +152,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>默认值</strong>　提供 22 位画师和 10 个官方条目作为可选示例。正式场全平台合计约 50 张，可少收。首次不启用定时、不绑定个人图库。用户没有提供名单时从本次描述开始。</p>
+<p><strong>默认值</strong>　提供 25 位画师和 10 个官方条目作为可选示例。正式场全平台合计约 50 张，可少收。首次不启用定时、不绑定个人图库。用户没有提供名单时从本次描述开始。</p>
 </section><section id="spec-2"><h2>02　分阶段升级的四项要求</h2>
 <ol>
 <li><strong>按需读取。</strong> 入口只负责区分模式、共同规则与索引。查新只读目标账号和最近进度，评图才加载量规和对应风格示例，核对只读指定场次。运行必须依靠短摘要和必要证据，不默认重读历史正文。摘要初始目标为 500 个中文字符以内，完整规则另存，必要时读取。</li>
@@ -301,6 +306,7 @@
 <p><strong>测试方法</strong>　历史记录仅用作校准参考。在同一 Dot 环境、同模型、同任务和相同产出目标下比较优化前后。固定候选检验评分，另外用同一批来源和时间窗口检验检索。健康场、空场、权限受限和集中上新分开测。区分首次运行与缓存命中。记录模型、规则版本、看图数、工具往返、重试、用量和耗时。无法看到精确用量时标未测，不直接换算 不同平台 的计费单位。</p>
 <p><strong>抽样方法</strong>　选取有完整六维记录、文件校验值相符的独立样本，按作者和同图变体分组，约七成校准，三成封存盲测。补充真实的拒绝和边界样本，加入未见作者。盲测隐藏作者名、旧分和方案来源。历史评分只作参照。测试资料保留在本机。</p>
 <p><strong>停止条件</strong>　若能可靠测量或估计预算，在使用 70% 时停止扩展新方向，90% 时收尾，预计下一批超限就保留待审。不能计量时按用户给出的原图数、来源数及重试上限执行，明确只控制规模。程序把工作转给其他接口产生的费用、本机资源和新增耗时单列。</p>
+<p>每周复盘按原始采集日统计七个完整自然日。用户手选作为正向样本，未选不作负评。周报与反馈只写入本机工作目录。回归检查须覆盖换库保护、历史补选、去重、重跑、来源只读和候选门槛。</p>
 </section><section id="spec-7"><h2>07　版本与发布验收目标</h2>
 <p><strong>公开包必须独立运行。</strong> 安装后先检查能否识别技能，再引导完成一次无写入试收。没有 Eagle 时支持给作品链接和预览。使用本机技能的权限、平台登录、正式入库与定时分别说明。维护者的使用指南、规范和测试素材不参与每场模型读取。</p>
 <div class="tablewrap"><table>
