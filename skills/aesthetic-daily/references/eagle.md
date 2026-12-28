@@ -2,16 +2,22 @@
 
 ## 清单
 
-一个正式场次用一份 `manifest.json`。顶层含字符串 `session` 和选中数组 `items`。只把已逐张复核、可保留的作品放入选中数组。预览、未核原图、被拒项和访问错误另记。
+一个正式场次用一份 `manifest.json`。顶层含字符串 `session` 和选中数组 `items`。只把已逐张复核、可保留的作品放入选中数组。试收记录、未目视或无法完整评分的图片、被拒项和访问错误另记。网页预览图也可以是正式选中项。
 
 | 字段 | 记录什么 |
 | --- | --- |
-| file、name、platform、date | 实际本机原图绝对路径、名称、平台、北京时间采集日 YYYY-MM-DD |
+| file、name、platform、date | 实际本机图片绝对路径、名称、平台、北京时间采集日 YYYY-MM-DD |
 | source、author、posted_by、published | 作品页、作者、发布者、发布日期。未核时留空，禁止编造 |
-| board、scores、reviewed、reason | 00–07 两位字符串、顺序固定的六个整数、原图已复核的布尔值、具体画面理由 |
+| board、scores、reviewed、reason | 00–07 两位字符串、顺序固定的六个整数、已实看并能判断六项的布尔值、具体画面理由 |
 | state、eagle_id | 待导 pending、已发待核 submitted、回查成功 verified。已核项有唯一条目 ID |
 
-从技能目录执行 `python3 scripts/check.py --manifest "/实际路径/manifest.json"` 可离线核对格式、分数、文件与场内重复。Windows 可用 `py -3` 启动。只检查可信的本地清单。校验只读，不能认定看过原图或写入成功。
+从技能目录执行 `python3 scripts/check.py --manifest "/实际路径/manifest.json"` 可离线核对格式、分数、文件与场内重复。Windows 可用 `py -3` 启动。只检查可信的本地清单。校验只读，不能认定看过图片或写入成功。
+
+### 新场次的来源与版本
+
+- `platform` 填 X、微博、小红书、Pixiv、ArtStation、画师个人网站或游戏官方网站。来源填对应作品页，不填临时图片地址。五个平台仅在已确认平台但缺永久链接时可留空，报告缺口。辅助网站须核实画师本人或游戏官方的归属，记录作品页和 `site_verified: true`。离线脚本只能校验声明和已知域名，不能替代身份核实。
+- `image_kind` 按实填 `original`、`preview` 或 `thumbnail`。不确定是否原图就按预览。旧清单缺版本时不推断。只把有实际可用文件、已目视且六项可评并过线的图写进 `items`。展示但没存下来的图、只看清部分的图和纯链接分开列在报告里，不能假装已经落库。
+- 正式保存和补导前用 `scripts/check.py --manifest` 核对本次待导项，修正或分开不合规项再提交。旧记录只供核对，不删除、不重发。已提交或已核实的旧条目即使来源已停用，也保留历史，不再采集。
 
 ## 先确认目标
 

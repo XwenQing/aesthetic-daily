@@ -76,6 +76,64 @@ def nonempty(v):
     return isinstance(v, str) and bool(v.strip())
 
 
+# 作品页归属与下载地址分开。辅助站的所有权仍需在实际看图时核实。
+PLATFORM_DOMAINS = {
+    'X': ('x.com', 'twitter.com'),
+    '微博': ('weibo.com', 'weibo.cn'),
+    '小红书': ('xiaohongshu.com',),
+    'Pixiv': ('pixiv.net',),
+    'ArtStation': ('artstation.com',),
+}
+PLATFORM_NAMES = {name.casefold(): name for name in PLATFORM_DOMAINS}
+PLATFORM_NAMES.update({'twitter': 'X', 'x_twitter': 'X', 'weibo': '微博',
+                       'xiaohongshu': '小红书', 'xhs': '小红书'})
+AUXILIARY = ('画师个人网站', '游戏官方网站')
+NON_PORTFOLIO = (
+    'deviantart.com', 'behance.net', 'instagram.com', 'pinterest.com', 'pin.it',
+    'xfolio.jp', 'github.com', 'githubusercontent.com', 'wikipedia.org',
+    'wiki.gg', 'prts.wiki', 'fandom.com', 'portaly.cc', 'linktr.ee',
+    't.co', 'xhslink.com', 'pixivision.net', 'pximg.net', 'twimg.com',
+    'sinaimg.cn', 'xhscdn.com', 'google.com', 'bing.com', 'baidu.com',
+)
+
+
+def host_matches(host, domains):
+    return any(host == d or host.endswith('.' + d) for d in domains)
+
+
+def source_problem(row):
+    label = row.get('platform')
+    if not nonempty(label):
+        return '缺少平台'
+    label = label.strip()
+    platform = PLATFORM_NAMES.get(label.casefold(), label)
+    pending = row.get('state', 'pending') == 'pending'
+    if pending and platform not in PLATFORM_DOMAINS and platform not in AUXILIARY:
+        return '来源不在允许范围'
+    source = row.get('source')
+    if not nonempty(source):
+        return '辅助网站缺少作品页' if pending and platform in AUXILIARY else None
+    try:
+        url = urlsplit(source.strip())
+        host = (url.hostname or '').rstrip('.').lower()
+        if (url.scheme not in ('https', 'http') or '.' not in host or
+                url.username is not None or url.password is not None or
+                any(c.isspace() for c in host) or '\\' in url.netloc):
+            return '来源需为作品页网址'
+        _ = url.port
+    except ValueError:
+        return '来源需为作品页网址'
+    if not pending:
+        return None  # 核对旧记录时仍检查网址格式，保留当时的来源。
+    if platform in PLATFORM_DOMAINS:
+        if not host_matches(host, PLATFORM_DOMAINS[platform]):
+            return '作品页域名与平台不一致'
+    elif (row.get('site_verified') is not True or host_matches(host, NON_PORTFOLIO)
+          or any(host_matches(host, domains) for domains in PLATFORM_DOMAINS.values())):
+        return '请核实画师个人网站或游戏官方网站'
+    return None
+
+
 def audit(doc):
     if not isinstance(doc, dict) or not nonempty(doc.get('session')) or not isinstance(doc.get('items'), list):
         return {'errors': ['需要 session 字符串及 items 数组']}
@@ -92,7 +150,7 @@ def audit(doc):
             if row.get(field) is not None and not isinstance(row[field], str):
                 problems.append(field + ' 应为文字或空')
         if row.get('reviewed') is not True:
-            problems.append('未确认看过完整原图')
+            problems.append('未确认实看图片并能判断六项')
         if not eligible(row.get('scores')):
             problems.append('六维格式或通过线不满足')
         if row.get('board') not in tuple(f'{i:02d}' for i in range(8)):
@@ -104,14 +162,12 @@ def audit(doc):
         except (TypeError, ValueError):
             problems.append('缺少或无效的采集日期')
         source = row.get('source') or ''
-        if source and isinstance(source, str):
-            try:
-                url = urlsplit(source)
-                if url.scheme not in ('https', 'http') or not url.hostname or url.username is not None or url.password is not None:
-                    raise ValueError()
-            except ValueError:
-                problems.append('来源需为作品页网址或留空')
         state = row.get('state')
+        issue = source_problem(row)
+        if issue and nonempty(row.get('platform')):
+            problems.append(issue)
+        if 'image_kind' in row and row['image_kind'] not in ('original', 'preview', 'thumbnail'):
+            problems.append('图片版本无效，纯链接不能入选')
         if state not in ('pending', 'submitted', 'verified'):
             problems.append('缺失或无效的提交状态')
         else:
