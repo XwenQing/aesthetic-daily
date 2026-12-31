@@ -28,6 +28,8 @@
 | 逆光叙事 | 树冠 行旅 逆光、forest canopy shafts of light | 光如何把人引向主体 |
 | 仰视幻想城市 | 幻想建築 煽り、cathedral bridge low angle | 尺度参照和空间层次 |
 | 暗部亮点 | 巨骸 朝圣者 明暗、pilgrim colossal ruins value study | 黑白分组和小面积亮点 |
+| 张力动作 | 角色名 回身 拔刀 披风、弓を引く ひねり イラスト、character key art torso twist | 道具、肩胯错位、重心与视线，能否说成摆姿口令 |
+| 合成场景 | 石阶 侧坐 仰拍、林间 光斑 半跪、archway backlight foreground silhouette | 人物落位、光向、机位与遮挡 |
 | 角色设计 | character key art rim light、立绘 剪影 | 造型节奏、轮廓和服装结构 |
 | 材质与分镜 | diorama material breakdown、storyboard sequence | 可研究的材质、光照或连续机位 |
 

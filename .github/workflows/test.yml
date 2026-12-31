@@ -17,11 +17,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Run offline tests in an isolated user folder
+      - name: Prepare the image decoder for manifest tests
         shell: bash
         run: |
           if [ "$RUNNER_OS" = "Windows" ]; then
-            python -B -X utf8 -m unittest discover -s tests -v
+            python -m venv .venv
+            runner=.venv/Scripts/python.exe
           else
-            python3 -B -X utf8 -m unittest discover -s tests -v
+            python3 -m venv .venv
+            runner=.venv/bin/python
           fi
+          "$runner" -m pip install --only-binary=:all: Pillow
+          echo "TEST_PYTHON=$runner" >> "$GITHUB_ENV"
+      - name: Run offline tests in an isolated user folder
+        shell: bash
+        run: |
+          "$TEST_PYTHON" -B -X utf8 -m unittest discover -s tests -v

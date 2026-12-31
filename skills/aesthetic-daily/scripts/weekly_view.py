@@ -31,6 +31,8 @@ def render(report, snapshot, notes):
             board=r["board"],
             first=r.get("first", r["date"]),
             picked=r.get("picked", True),
+            uses=r.get("uses", []),
+            photo_tags=r.get("photo_tags", []),
             score=r["score"],
             review=r["review"],
             src=img.as_uri(),

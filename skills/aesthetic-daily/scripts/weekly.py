@@ -12,7 +12,7 @@ import re
 import tempfile
 from urllib.parse import urlsplit
 from urllib.request import build_opener, ProxyHandler
-from check import LocalOnly, folders, BOARDS, eligible
+from check import LocalOnly, BOARDS, USES, PHOTO_TAGS, directory_map, eligible, valid_six
 from weekly_view import render
 
 REF = Path(__file__).resolve().parents[1] / "references"
@@ -69,10 +69,6 @@ def day(item):
     return ""
 
 
-def valid_six(s):
-    return isinstance(s, list) and len(s) == 6 and all(type(v) is int and 0 <= v <= 5 for v in s)
-
-
 def score(item):
     text = item.get("annotation") or ""
     m = re.search(r"(?:评分|六维)[:：]\s*([0-5](?:\s*/\s*[0-5]){5})(?!\d)", text)
@@ -94,11 +90,9 @@ def library(root_name):
     op = build_opener(ProxyHandler({}), LocalOnly())
     with op.open("http://127.0.0.1:41595/api/library/info", timeout=6) as res:
         data = json.load(res)["data"]
-    errors = folders(data["folders"], root_name)
-    if errors:
-        raise ValueError("图库不匹配 " + "，".join(errors))
-    root = next(r for r in data["folders"] if r.get("name") == root_name)
-    ids = {r["id"]: r["name"][:2] for r in root["children"] if r.get("name") in BOARDS}
+    mapping = directory_map(data["folders"], root_name)
+    root = next(r for r in data["folders"] if isinstance(r, dict) and r.get("name") == root_name)
+    ids = {fid: name[:2] if name in BOARDS else name for name, fid in mapping.items()}
     lib = Path(data["library"]["path"])
     if not lib.is_absolute() or not (lib / "images").is_dir() or (lib / "images").is_symlink():
         raise ValueError("请打开本机目标 Eagle 素材库")
@@ -233,13 +227,15 @@ def eagle_rows(context, days, manifests, aliases, reviews, cache, errors):
         try:
             o = read(meta)
             membership = o.get("folders") or []
-            boards = [ids[x] for x in membership if x in ids]
-            if not boards and root_id not in membership:
+            labels = [ids[x] for x in membership if x in ids]
+            boards = [label for label in labels if label not in USES]
+            uses = [label for label in USES if label in labels]
+            if not labels and root_id not in membership:
                 continue
             if o.get("isDeleted"):
                 continue
             ev = manifests.get(o["id"], {})
-            date = day(o) or ev.get("date")
+            date = min((d for d in (day(o), ev.get("date")) if d), default="")
             if not date:
                 undated.append(o["id"])
                 continue
@@ -272,6 +268,8 @@ def eagle_rows(context, days, manifests, aliases, reviews, cache, errors):
                     posted_by=field(o, "发帖") or ev.get("posted_by") or "",
                     date=date,
                     board=boards[0] if len(boards) == 1 else "待核",
+                    uses=uses,
+                    photo_tags=[t for t in PHOTO_TAGS if t in (o.get("tags") or [])],
                     name=o["name"],
                     url=url,
                     platform=field(o, "平台") or ev.get("platform") or "",
@@ -294,7 +292,10 @@ def summarize(rows, selected, days):
     for key, history in groups.items():
         history = sorted(history, key=lambda r: (r["date"], r["id"]))
         inweek = [r for r in history if r["date"] in days]
-        first = history[0]
+        # 合并已经判定为同一作品的用途，仍保留最早采集记录。
+        labels = {field: sorted({v for r in history for v in r.get(field, [])})
+                  for field in ("uses", "photo_tags")}
+        first = dict(history[0], **labels)
         if key in selected:
             base.append(dict(first, files=selected[key], seen_ids=[h["id"] for h in history]))
         if inweek:
@@ -303,6 +304,7 @@ def summarize(rows, selected, days):
                 first=first["date"],
                 picked=key in selected,
                 ids=[r["id"] for r in inweek],
+                **labels,
             )
             bucket.append(item)
     bucket.sort(key=lambda r: (r["date"], r["board"], r["id"]))
@@ -330,9 +332,13 @@ def author_stats(rows, bucket, days, selected, known):
     candidates = []
     # 只在作者与来源均可核回的独立画面上检查历史复评，数量达标仍需核对本人。
     history = collections.defaultdict(dict)
+    first_seen = {}
     for row in sorted(rows, key=lambda x: (x["date"], x["id"])):
+        original_date = first_seen.setdefault(row["key"], row["date"])
         if row["author"] and row["url"] and row["review"] and eligible(row["review"]["six"]):
-            history[row["author"]].setdefault(row["key"], row)
+            # 以后补齐来源时，只更新证据，不新增采集日。
+            evidence = dict(row, date=original_date, source_date=row["date"])
+            history[row["author"]].setdefault(row["key"], evidence)
     history_checks = []
     for who, works in history.items():
         if who.casefold() in known or any(category(w) for w in works.values()):
@@ -350,6 +356,7 @@ def author_stats(rows, bucket, days, selected, known):
                         dict(
                             id=x["id"],
                             date=x["date"],
+                            source_date=x["source_date"],
                             key=x["key"],
                             source=x["url"],
                             six=x["review"]["six"],
@@ -452,6 +459,9 @@ def run(work, drive, context, days):
         daily=Counter(x["date"] for x in raw),
         pending=pending,
         original_scores=Counter(x["score"]["kind"] for x in bucket),
+        uses={u: sum(u in x["uses"] for x in bucket) for u in USES},
+        picked_uses={u: sum(x["picked"] and u in x["uses"] for x in bucket) for u in USES},
+        unclassified_uses=sum(not x["uses"] for x in bucket),
     )
     old_reports = sorted(
         d

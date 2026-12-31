@@ -135,6 +135,32 @@ class WeeklyTest(unittest.TestCase):
         self.report()
         self.assertFalse(weekly.read(p / "inventory.json")["authors"])
 
+    def test_later_source_does_not_invent_another_day(self):
+        self.add("b", "2026-01-05", b"b")
+        self.add("c", "2026-01-05", b"c", url="")
+        self.add("source", "2026-01-06", b"c")
+        weekly.write(self.work / "weekly/reviews.json", {
+            sha(b): dict(six=[4]*6, reviewed=True, reason="lighting") for b in [b"a", b"b", b"c"]
+        })
+        folder, summary = self.report()
+        self.assertEqual(summary["works"], 3)
+        self.assertFalse(weekly.read(folder / "inventory.json")["observation_checks"])
+
+    def test_single_item_multiple_uses_and_blind_view(self):
+        self.context[2].update(main="审美主选", photo="Cosplay 摄影")
+        self.add("b", "2026-01-06", b"a", folders=["main", "scene", "photo"],
+                 tags=["采集日期：2026-01-06", "合成场景"])
+        p, s = self.report()
+        self.assertEqual(s["works"], 1)
+        self.assertEqual(s["uses"], {"审美主选": 1, "技法参考": 0, "Cosplay 摄影": 1})
+        self.assertEqual(s["picked_uses"], s["uses"])
+        data = weekly.read(p / "inventory.json")["week"][0]
+        self.assertEqual(data["board"], "01")
+        self.assertEqual(data["photo_tags"], ["合成场景"])
+        html = (p / "周复盘.html").read_text(encoding="utf-8")
+        self.assertIn('<body class="blind">', html)
+        self.assertIn("结束盲评", html)
+
     def test_only_verified_manifest_can_supply_missing_date(self):
         self.add("b", "", b"b", tags=[])
         self.add("c", "", b"c", tags=[])
